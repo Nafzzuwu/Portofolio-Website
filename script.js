@@ -1,5 +1,4 @@
 $(document).ready(function () {
-  console.log("Website sederhana sudah jalan!");
 
   $(".navbar a").on("click", function (e) {
     e.preventDefault();
@@ -32,3 +31,4 @@ $(document).ready(function () {
     }, 3000);
   });
 });
+

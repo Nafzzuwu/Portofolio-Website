@@ -1,0 +1,33 @@
+# Dependensi
+node_modules/
+
+# Hasil build Next.js
+.next/
+out/
+build/
+
+# Variabel lingkungan (jangan pernah di-push, bisa berisi kunci rahasia)
+.env
+.env*.local
+
+# Log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Cache dan file TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Vercel
+.vercel
+
+# File sistem
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/

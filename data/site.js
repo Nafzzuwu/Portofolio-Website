@@ -6,8 +6,8 @@ export const site = {
   fullName: "Nafariel Dwi Ambariyono",
   email: "nafarielkom@gmail.com",
   github: "https://github.com/Nafzzuwu",
-  instagram: "https://instagram.com/", // ganti URL-nya
-  tiktok: "https://tiktok.com/@",      // ganti URL-nya
+  instagram: "https://www.instagram.com/nafzzwthyu_",
+  tiktok: "https://www.tiktok.com/@n4fzz",
   location: "Jember, Indonesia",
 };
 
@@ -22,6 +22,7 @@ export const skills = [
   },
 ];
 
+// gradient: warna untuk thumbnail kartu proyek (from, to)
 export const projects = [
   {
     title: "Portfolio Website",
@@ -29,9 +30,13 @@ export const projects = [
       id: "Website portofolio pribadi dibangun dengan Next.js, Tailwind CSS, dan Framer Motion. Menampilkan karya, skill, dan kontak secara interaktif.",
       en: "Personal portfolio website built with Next.js, Tailwind CSS, and Framer Motion. Showcasing projects, skills, and contact interactively.",
     },
-    tech: "Next.js, Tailwind CSS, Framer Motion",
+    tech: ["Next.js", "Tailwind CSS", "Framer Motion"],
     year: "2026",
     href: "https://github.com/Nafzzuwu",
+    gradient: "from-[#101a2b] to-[#1e3a5f]",
+    accentColor: "#f2b134",
+    // emoji/icon yang muncul di thumbnail
+    icon: "🌐",
   },
   {
     title: "Portofolio Pertama",
@@ -39,9 +44,12 @@ export const projects = [
       id: "Website perkenalan diri untuk tugas Pemrograman Website di Universitas Jember. Desain bersih dengan interaksi jQuery.",
       en: "Personal introduction website built for the Web Programming course at Universitas Jember. Clean design with jQuery interactions.",
     },
-    tech: "HTML, CSS, jQuery",
+    tech: ["HTML", "CSS", "jQuery"],
     year: "2026",
     href: "https://github.com/Nafzzuwu",
+    gradient: "from-[#1a2b10] to-[#2d4a1a]",
+    accentColor: "#86bcc4",
+    icon: "✦",
   },
 ];
 
@@ -55,10 +63,10 @@ export const t = {
 
     // Hero
     heroBadge: "Terbuka untuk kolaborasi",
+    heroRole: "Web Developer & IT Student",
     heroTagline:
       "Mahasiswa Teknologi Informasi yang membangun web yang berguna, sederhana, dan enak dipakai.",
     heroCTA: "Lihat karya",
-    heroEmail: "Email saya",
 
     // About
     aboutLabel: "Tentang saya",
@@ -72,6 +80,7 @@ export const t = {
     projectsLabel: "Karya",
     projectsHeading: "Karya terpilih",
     projectsGithub: "Lihat semua di GitHub",
+    projectsView: "Lihat proyek",
 
     // Contact
     contactLabel: "Kontak",
@@ -95,10 +104,10 @@ export const t = {
 
     // Hero
     heroBadge: "Available for collaboration",
+    heroRole: "Web Developer & IT Student",
     heroTagline:
       "Information Technology student building useful, simple, and enjoyable web experiences.",
     heroCTA: "View my work",
-    heroEmail: "Email me",
 
     // About
     aboutLabel: "About me",
@@ -112,6 +121,7 @@ export const t = {
     projectsLabel: "Work",
     projectsHeading: "Selected work",
     projectsGithub: "See all on GitHub",
+    projectsView: "View project",
 
     // Contact
     contactLabel: "Contact",

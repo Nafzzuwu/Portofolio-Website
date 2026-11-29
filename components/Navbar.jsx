@@ -31,19 +31,10 @@ export default function Navbar() {
           : "border-midnight/10 bg-paper/85 backdrop-blur"
       }`}
     >
-      <nav
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5"
-        aria-label="Main navigation"
-      >
-        {/* Logo */}
-        <a href="#top" className="group flex items-center gap-1">
-          <span className="font-display text-lg font-extrabold tracking-tight">
-            {site.name.toLowerCase()}
-          </span>
-          <span className="font-display text-lg font-extrabold tracking-tight text-sun">.</span>
-          <span className="ml-1 hidden font-sans text-xs font-medium text-slate transition-colors group-hover:text-midnight sm:block">
-            {site.fullName.split(" ").slice(1).join(" ")}
-          </span>
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5" aria-label="Main navigation">
+        {/* Logo — hanya nama pendek */}
+        <a href="#top" className="font-display text-xl font-extrabold tracking-tight">
+          {site.name.toLowerCase()}<span className="text-sun">.</span>
         </a>
 
         {/* Desktop nav */}
@@ -58,12 +49,7 @@ export default function Navbar() {
               </a>
             </li>
           ))}
-
-          {/* Language toggle */}
-          <li>
-            <LangToggle lang={lang} toggle={toggle} />
-          </li>
-
+          <li><LangToggle lang={lang} toggle={toggle} /></li>
           <li>
             <motion.a
               whileHover={{ scale: 1.03 }}
@@ -76,7 +62,7 @@ export default function Navbar() {
           </li>
         </ul>
 
-        {/* Mobile: lang toggle + hamburger */}
+        {/* Mobile */}
         <div className="flex items-center gap-3 md:hidden">
           <LangToggle lang={lang} toggle={toggle} />
           <button
@@ -91,14 +77,13 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile drawer */}
       <AnimatePresence>
         {open && (
           <motion.ul
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.2, 0.7, 0.1, 1] }}
+            transition={{ duration: 0.25 }}
             className="overflow-hidden border-t border-midnight/10 bg-paper px-5 md:hidden"
           >
             {links.map((l) => (
@@ -109,7 +94,7 @@ export default function Navbar() {
                   className="flex items-center justify-between py-4 font-display text-2xl font-bold"
                 >
                   {l.label}
-                  <span className="text-sun text-xl">↗</span>
+                  <span className="text-sun">↗</span>
                 </a>
               </li>
             ))}
@@ -129,7 +114,6 @@ export default function Navbar() {
   );
 }
 
-/** Language toggle pill button */
 function LangToggle({ lang, toggle }) {
   return (
     <motion.button
@@ -138,28 +122,14 @@ function LangToggle({ lang, toggle }) {
       aria-label={`Switch to ${lang === "id" ? "English" : "Indonesian"}`}
       className="relative flex h-8 w-16 items-center rounded-full border border-midnight/20 bg-midnight/5 p-0.5 text-xs font-bold transition-colors hover:border-midnight/40"
     >
-      {/* Sliding indicator */}
       <motion.span
         layout
         transition={{ type: "spring", stiffness: 400, damping: 28 }}
         className="absolute h-7 w-7 rounded-full bg-midnight shadow-sm"
         style={{ left: lang === "id" ? "2px" : "calc(100% - 30px)" }}
       />
-      {/* Labels */}
-      <span
-        className={`relative z-10 flex-1 text-center transition-colors duration-200 ${
-          lang === "id" ? "text-paper" : "text-slate"
-        }`}
-      >
-        ID
-      </span>
-      <span
-        className={`relative z-10 flex-1 text-center transition-colors duration-200 ${
-          lang === "en" ? "text-paper" : "text-slate"
-        }`}
-      >
-        EN
-      </span>
+      <span className={`relative z-10 flex-1 text-center transition-colors duration-200 ${lang === "id" ? "text-paper" : "text-slate"}`}>ID</span>
+      <span className={`relative z-10 flex-1 text-center transition-colors duration-200 ${lang === "en" ? "text-paper" : "text-slate"}`}>EN</span>
     </motion.button>
   );
 }

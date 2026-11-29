@@ -1,14 +1,10 @@
 "use client";
 import Image from "next/image";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "framer-motion";
 import { site, t } from "@/data/site";
 import { useLang } from "@/context/LanguageContext";
 
 const ease = [0.2, 0.7, 0.1, 1];
-
-const nameParts = site.fullName.split(" ");
-const firstName = nameParts[0];
-const restName = nameParts.slice(1).join(" ");
 
 export default function Hero() {
   const { lang } = useLang();
@@ -30,64 +26,72 @@ export default function Hero() {
 
   return (
     <section id="top" onMouseMove={onMove} className="relative overflow-hidden">
-      {/* Animated background blobs */}
+      {/* Background blobs */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <motion.div
-          animate={{ scale: [1, 1.1, 1], opacity: [0.4, 0.6, 0.4] }}
+          animate={{ scale: [1, 1.1, 1], opacity: [0.35, 0.55, 0.35] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-sea/40 blur-3xl"
+          className="absolute -left-32 top-0 h-[500px] w-[500px] rounded-full bg-sea/40 blur-3xl"
         />
         <motion.div
-          animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.5, 0.3] }}
+          animate={{ scale: [1, 1.15, 1], opacity: [0.25, 0.45, 0.25] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-          className="absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-sun/30 blur-3xl"
+          className="absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-sun/25 blur-3xl"
         />
       </div>
 
-      <div className="mx-auto max-w-6xl px-5 pt-10 md:h-[calc(100svh-4rem)] md:min-h-[660px] md:pt-0">
-        {/* Full name — first name normal, rest in sun */}
-        <h1
-          aria-label={site.fullName}
-          className="font-display font-extrabold leading-none tracking-[-0.04em] text-[clamp(42px,11vw,160px)] md:absolute md:left-5 md:right-5 md:top-[7%]"
-        >
-          {firstName.split("").map((ch, i) => (
-            <span key={`a-${i}`} aria-hidden="true" className="inline-block overflow-hidden py-[0.04em] align-bottom">
-              <motion.span
-                className="inline-block"
-                initial={{ y: "110%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.9, delay: 0.07 * i, ease }}
-              >
-                {ch}
-              </motion.span>
-            </span>
-          ))}
-          <span aria-hidden="true" className="inline-block">&nbsp;</span>
-          {restName.split("").map((ch, i) => (
-            <span key={`b-${i}`} aria-hidden="true" className="inline-block overflow-hidden py-[0.04em] align-bottom">
-              <motion.span
-                className="inline-block text-sun"
-                initial={{ y: "110%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.9, delay: 0.07 * (firstName.length + 1 + i), ease }}
-              >
-                {ch === " " ? "\u00a0" : ch}
-              </motion.span>
-            </span>
-          ))}
-        </h1>
+      <div className="relative mx-auto max-w-6xl px-5 md:h-[calc(100svh-4rem)] md:min-h-[700px]">
 
-        {/* Photo + sun disc */}
-        <div className="relative mx-auto -mt-2 w-[82%] max-w-[400px] md:absolute md:bottom-0 md:right-[7%] md:mt-0 md:w-[430px] md:max-w-none">
+        {/* ── NAMA BESAR — dua baris, berbeda ukuran ── */}
+        <div
+          aria-label={site.fullName}
+          className="pt-10 md:absolute md:left-5 md:right-5 md:top-[8%] md:pt-0"
+        >
+          {/* "Nafariel" — sangat besar */}
+          <div className="overflow-hidden">
+            <motion.h1
+              className="font-display font-extrabold leading-none tracking-[-0.04em] text-[clamp(72px,18vw,240px)]"
+              initial={{ y: "110%" }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.85, delay: 0.05, ease }}
+            >
+              Nafariel
+            </motion.h1>
+          </div>
+
+          {/* "Dwi Ambariyono" — lebih kecil, dengan garis dekoratif */}
+          <div className="overflow-hidden">
+            <motion.div
+              className="flex items-center gap-4"
+              initial={{ y: "110%" }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.85, delay: 0.2, ease }}
+            >
+              {/* garis dekoratif */}
+              <motion.span
+                className="hidden h-px bg-midnight/30 md:block"
+                initial={{ width: 0 }}
+                animate={{ width: 56 }}
+                transition={{ duration: 0.6, delay: 0.9 }}
+              />
+              <span className="font-display font-extrabold leading-none tracking-[-0.03em] text-[clamp(32px,7vw,96px)] text-sun">
+                Dwi Ambariyono
+              </span>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* ── FOTO + SUN DISC ── */}
+        <div className="relative mx-auto mt-6 w-[80%] max-w-[380px] md:absolute md:bottom-0 md:right-[7%] md:mt-0 md:w-[400px] md:max-w-none">
           <motion.div
             style={{ x: discX, y: discY }}
-            className="absolute -top-[4%] left-1/2 aspect-square w-[92%] -translate-x-1/2 rounded-full bg-sun"
+            className="absolute -top-[4%] left-1/2 aspect-square w-[90%] -translate-x-1/2 rounded-full bg-sun"
           />
           <motion.div
             style={{ x: photoX }}
             initial={{ y: 60, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.9, delay: 0.55, ease }}
+            transition={{ duration: 0.9, delay: 0.5, ease }}
             className="relative"
           >
             <Image
@@ -101,44 +105,67 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Tagline + CTA */}
+        {/* ── TAGLINE + BADGE + CTA ── */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.9, ease }}
-          className="relative z-20 mt-8 pb-14 md:absolute md:bottom-14 md:left-5 md:mt-0 md:max-w-xs md:pb-0"
+          transition={{ duration: 0.7, delay: 0.85, ease }}
+          className="relative z-20 mt-6 pb-14 md:absolute md:bottom-14 md:left-5 md:mt-0 md:max-w-[300px] md:pb-0"
         >
+          {/* Badge available */}
           <motion.span
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 1.4, duration: 0.5, ease }}
-            className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-midnight/20 bg-paper/80 px-3 py-1 text-xs font-medium text-slate backdrop-blur-sm"
+            transition={{ delay: 1.3, duration: 0.4 }}
+            className="mb-5 inline-flex items-center gap-2 rounded-full border border-midnight/15 bg-paper/80 px-3 py-1.5 text-xs font-semibold text-slate backdrop-blur-sm"
           >
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sun opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-sun" />
             </span>
-            <AnimatedText text={tx.heroBadge} />
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={tx.heroBadge}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                {tx.heroBadge}
+              </motion.span>
+            </AnimatePresence>
           </motion.span>
 
-          <p className="text-base leading-relaxed text-slate">
-            <AnimatedText text={tx.heroTagline} />
-          </p>
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={tx.heroTagline}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="text-sm leading-relaxed text-slate"
+            >
+              {tx.heroTagline}
+            </motion.p>
+          </AnimatePresence>
 
-          <div className="mt-6 flex flex-wrap items-center gap-4">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
               href="#karya"
-              className="group relative overflow-hidden rounded-full bg-midnight px-5 py-3 text-sm font-semibold text-paper transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-midnight/20"
+              className="group relative overflow-hidden rounded-full bg-midnight px-5 py-2.5 text-sm font-semibold text-paper transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-midnight/25"
             >
-              <span className="relative z-10">{tx.heroCTA}</span>
-              <span className="absolute inset-0 -translate-x-full bg-sun transition-transform duration-300 group-hover:translate-x-0" />
-              <span className="absolute inset-0 z-[5] flex items-center justify-center font-semibold text-midnight opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                {tx.heroCTA}
+              <span className="relative z-10 transition-colors duration-300 group-hover:text-midnight">
+                <AnimatePresence mode="wait">
+                  <motion.span key={tx.heroCTA} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+                    {tx.heroCTA}
+                  </motion.span>
+                </AnimatePresence>
               </span>
+              <span className="absolute inset-0 -translate-x-full bg-sun transition-transform duration-300 group-hover:translate-x-0" />
             </a>
             <a
               href={`mailto:${site.email}`}
-              className="border-b border-midnight/40 pb-0.5 text-sm font-medium transition-colors hover:border-sun"
+              className="text-sm font-medium text-slate underline-offset-4 transition-colors hover:text-midnight hover:underline"
             >
               {site.email}
             </a>
@@ -146,19 +173,5 @@ export default function Hero() {
         </motion.div>
       </div>
     </section>
-  );
-}
-
-/** Smooth text swap on language change */
-function AnimatedText({ text }) {
-  return (
-    <motion.span
-      key={text}
-      initial={{ opacity: 0, y: 4 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
-    >
-      {text}
-    </motion.span>
   );
 }

@@ -1,7 +1,11 @@
 "use client";
 import { MotionConfig } from "framer-motion";
+import { LanguageProvider } from "@/context/LanguageContext";
 
-// reducedMotion="user": animasi otomatis nonaktif bagi pengguna yang memintanya di sistem.
 export default function Providers({ children }) {
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  return (
+    <MotionConfig reducedMotion="user">
+      <LanguageProvider>{children}</LanguageProvider>
+    </MotionConfig>
+  );
 }

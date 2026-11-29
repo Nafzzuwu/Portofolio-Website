@@ -14,3 +14,15 @@ a:focus-visible, button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Smooth underline animation for nav links */
+nav a::after {
+  content: '';
+  transition: width 0.25s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #edf0ea; }
+::-webkit-scrollbar-thumb { background: #101a2b; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #f2b134; }

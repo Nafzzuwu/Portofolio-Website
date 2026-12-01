@@ -1,134 +1,95 @@
 "use client";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef } from "react";
 import { skills, site, t } from "@/data/site";
 import { useLang } from "@/context/LanguageContext";
 
-const ease = [0.2, 0.7, 0.1, 1];
-
-function AnimatedSection({ children, delay = 0 }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 32 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.7, delay, ease }}
-    >
-      {children}
-    </motion.div>
-  );
-}
+const ease = [0.16, 1, 0.3, 1];
 
 export default function About() {
   const { lang } = useLang();
   const tx = t[lang];
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="tentang" className="relative border-t border-midnight/10 bg-sea/20 overflow-hidden">
-      {/* Decorative grid */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage:
-            "linear-gradient(#101a2b 1px, transparent 1px), linear-gradient(90deg, #101a2b 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-        }}
-      />
-
-      <div className="relative mx-auto grid max-w-6xl gap-12 px-5 py-24 md:grid-cols-[1.1fr_1fr] md:py-32">
-        <AnimatedSection delay={0}>
-          <div className="inline-flex items-center gap-2 rounded-full border border-midnight/15 bg-paper/60 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-slate backdrop-blur-sm mb-6">
-            <motion.span
-              key={tx.aboutLabel}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.3 }}
-            >
+    <section id="tentang" className="border-t border-line bg-surface/50">
+      <div ref={ref} className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* Left heading column */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.7, ease }}
+            className="lg:col-span-5"
+          >
+            <p className="font-mono text-xs uppercase tracking-widest text-accent">
               {tx.aboutLabel}
-            </motion.span>
-          </div>
-          <h2 className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight md:text-6xl">
-            <motion.span
-              key={tx.aboutHeading}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease }}
-            >
-              {/* Split heading to highlight the keyword */}
-              {(() => {
-                const heading = tx.aboutHeading;
-                const kw = tx.aboutHighlight;
-                const idx = heading.indexOf(kw);
-                if (idx === -1) return heading;
-                return (
-                  <>
-                    {heading.slice(0, idx)}
-                    <span className="relative">
-                      <span className="relative z-10">{kw}</span>
-                      <motion.span
-                        className="absolute bottom-1 left-0 h-3 w-full bg-sun/40 -z-0"
-                        initial={{ scaleX: 0, originX: 0 }}
-                        whileInView={{ scaleX: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, delay: 0.5, ease }}
-                      />
-                    </span>
-                    {heading.slice(idx + kw.length)}
-                  </>
-                );
-              })()}
-            </motion.span>
-          </h2>
-        </AnimatedSection>
+            </p>
+            <AnimatePresence mode="wait">
+              <motion.h2
+                key={tx.aboutHeading}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
+                className="mt-4 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-ink md:text-4xl"
+              >
+                {tx.aboutHeading}
+              </motion.h2>
+            </AnimatePresence>
+          </motion.div>
 
-        <AnimatedSection delay={0.15}>
-          <div className="space-y-6 text-base leading-relaxed text-slate">
-            <motion.p key={`p1-${lang}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
-              {lang === "id" ? "Halo! Saya" : "Hi! I'm"}{" "}
-              <strong className="text-midnight font-semibold">{site.fullName}</strong>{" "}
-              — {tx.aboutP1} {site.location}. {tx.aboutP1b}
-            </motion.p>
-            <motion.p key={`p2-${lang}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3, delay: 0.05 }}>
-              {tx.aboutP2}
-            </motion.p>
+          {/* Right bio + structured skills table */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.7, delay: 0.12, ease }}
+            className="space-y-6 text-base leading-relaxed text-muted lg:col-span-7"
+          >
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={lang}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                className="space-y-4"
+              >
+                <p>
+                  {lang === "id" ? "Saya " : "I am "}
+                  <strong className="font-semibold text-ink">{site.fullName}</strong>, {tx.aboutP1}{" "}
+                  {site.location}. {tx.aboutP1b}
+                </p>
+                <p>{tx.aboutP2}</p>
+              </motion.div>
+            </AnimatePresence>
 
-            <dl className="space-y-4 border-t border-midnight/15 pt-6">
-              {skills.map((s, idx) => (
-                <motion.div
+            {/* Architectural skill matrix */}
+            <dl className="mt-8 border-t border-line">
+              {skills.map((s) => (
+                <div
                   key={s.group.id}
-                  initial={{ opacity: 0, x: -16 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.1 * idx, ease }}
-                  className="grid gap-2 sm:grid-cols-[160px_1fr]"
+                  className="grid gap-3 border-b border-line py-5 sm:grid-cols-[180px_1fr] sm:items-baseline"
                 >
-                  <dt className="text-sm font-semibold text-midnight">
-                    <motion.span
-                      key={`${s.group[lang]}-${lang}`}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      {s.group[lang]}
-                    </motion.span>
+                  <dt className="font-mono text-xs uppercase tracking-wider text-ink">
+                    {s.group[lang]}
                   </dt>
                   <dd className="flex flex-wrap gap-2">
                     {s.items.map((item) => (
                       <span
                         key={item}
-                        className="inline-flex items-center rounded-full border border-midnight/15 bg-paper/80 px-2.5 py-0.5 text-xs font-medium text-midnight"
+                        className="border border-line bg-canvas px-3 py-1 font-mono text-xs text-ink"
                       >
                         {item}
                       </span>
                     ))}
                   </dd>
-                </motion.div>
+                </div>
               ))}
             </dl>
-          </div>
-        </AnimatedSection>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

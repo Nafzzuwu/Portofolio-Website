@@ -1,55 +1,63 @@
-// Semua teks tersedia dalam dua bahasa.
-// Tambah/ubah konten di sini — komponen otomatis menyesuaikan.
+// ============================================================================
+// KONFIGURASI UTAMA WEBSITE PORTOFOLIO
+// ============================================================================
+// Semua data profil, keahlian, proyek, dan teks ID/EN diatur dari file ini.
 
 export const site = {
   name: "Nafariel",
   fullName: "Nafariel Dwi Ambariyono",
   email: "nafarielkom@gmail.com",
   github: "https://github.com/Nafzzuwu",
-  instagram: "https://www.instagram.com/nafzzwthyu_",
-  tiktok: "https://www.tiktok.com/@n4fzz",
+  instagram: "https://instagram.com/", // ganti dengan URL Instagram kamu
+  tiktok: "https://tiktok.com/@",      // ganti dengan URL TikTok kamu
   location: "Jember, Indonesia",
 };
 
 export const skills = [
   {
-    group: { id: "Sedang saya dalami", en: "Currently learning" },
+    group: { id: "Fokus saat ini", en: "Current focus" },
     items: ["Next.js", "React", "Tailwind CSS"],
   },
   {
-    group: { id: "Sudah saya pakai", en: "Previously used" },
+    group: { id: "Bahasa & tools", en: "Languages & tools" },
     items: ["JavaScript", "HTML", "CSS", "jQuery", "Python", "C#"],
   },
 ];
 
-// gradient: warna untuk thumbnail kartu proyek (from, to)
+// ============================================================================
+// CARA MENAMBAH / MENGATUR GAMBAR PROYEK:
+// 1. Taruh file gambar proyekmu (format .png, .jpg, atau .webp)
+//    ke dalam folder:  public/projects/
+//    Contoh: public/projects/portfolio-v2.png
+//
+// 2. Isi properti `image` di bawah dengan path yang diawali `/projects/`
+//    Contoh: image: "/projects/portfolio-v2.png"
+//
+// 3. Jika belum ada gambar, biarkan `image: ""` — tampilan akan otomatis
+//    memakai kartu tipografi editorial yang rapi.
+// ============================================================================
 export const projects = [
   {
     title: "Portfolio Website",
+    image: "", // contoh: "/projects/portfolio.png"
     description: {
-      id: "Website portofolio pribadi dibangun dengan Next.js, Tailwind CSS, dan Framer Motion. Menampilkan karya, skill, dan kontak secara interaktif.",
-      en: "Personal portfolio website built with Next.js, Tailwind CSS, and Framer Motion. Showcasing projects, skills, and contact interactively.",
+      id: "Website portofolio pribadi dengan Next.js, Tailwind CSS, dan Framer Motion. Mendukung dua bahasa (ID/EN) serta transisi halus.",
+      en: "Personal portfolio website built with Next.js, Tailwind CSS, and Framer Motion. Features bilingual support (ID/EN) and smooth transitions.",
     },
     tech: ["Next.js", "Tailwind CSS", "Framer Motion"],
     year: "2026",
     href: "https://github.com/Nafzzuwu",
-    gradient: "from-[#101a2b] to-[#1e3a5f]",
-    accentColor: "#f2b134",
-    // emoji/icon yang muncul di thumbnail
-    icon: "🌐",
   },
   {
     title: "Portofolio Pertama",
+    image: "", // contoh: "/projects/portofolio-pertama.png"
     description: {
-      id: "Website perkenalan diri untuk tugas Pemrograman Website di Universitas Jember. Desain bersih dengan interaksi jQuery.",
-      en: "Personal introduction website built for the Web Programming course at Universitas Jember. Clean design with jQuery interactions.",
+      id: "Website perkenalan diri untuk tugas Pemrograman Website di Universitas Jember dengan tata letak bersih dan interaksi jQuery.",
+      en: "Personal introduction website for the Web Programming course at Universitas Jember with a clean layout and jQuery interactions.",
     },
     tech: ["HTML", "CSS", "jQuery"],
     year: "2026",
     href: "https://github.com/Nafzzuwu",
-    gradient: "from-[#1a2b10] to-[#2d4a1a]",
-    accentColor: "#86bcc4",
-    icon: "✦",
   },
 ];
 
@@ -59,40 +67,45 @@ export const t = {
     navAbout: "Tentang",
     navWork: "Karya",
     navContact: "Kontak",
-    navCTA: "Hubungi saya",
+    navCTA: "Hubungi",
 
     // Hero
-    heroBadge: "Terbuka untuk kolaborasi",
-    heroRole: "Web Developer & IT Student",
+    heroKicker: "00 — PORTOFOLIO",
+    heroStatus: "Terbuka untuk kolaborasi",
+    heroRole: "Mahasiswa Teknologi Informasi & Web Developer",
     heroTagline:
-      "Mahasiswa Teknologi Informasi yang membangun web yang berguna, sederhana, dan enak dipakai.",
+      "Membangun antarmuka web yang rapi, fungsional, dan nyaman digunakan.",
     heroCTA: "Lihat karya",
+    heroPortraitCaption: "UNEJ — TEKNOLOGI INFORMASI",
 
     // About
-    aboutLabel: "Tentang saya",
+    aboutLabel: "01 — TENTANG",
     aboutHeading: "Berangkat dari rasa ingin tahu, bertahan karena suka membuat.",
-    aboutHighlight: "bertahan",
-    aboutP1: "mahasiswa aktif Teknologi Informasi di Universitas Jember, tinggal di",
-    aboutP1b: "Saat ini saya memperdalam pengembangan web dan senang memahami bagaimana teknologi membantu menyelesaikan masalah sehari-hari.",
-    aboutP2: "Saya sudah belajar Python, C#, JavaScript, HTML, dan CSS. Perjalanannya masih panjang, dan saya menikmati prosesnya: mencoba, membuat, lalu belajar dari setiap hal yang saya bangun.",
+    aboutP1: "mahasiswa aktif Teknologi Informasi di Universitas Jember, berdomisili di",
+    aboutP1b:
+      "Saat ini saya memfokuskan diri pada pengembangan web modern dan tertarik pada bagaimana teknologi dapat menyederhanakan masalah sehari-hari.",
+    aboutP2:
+      "Selain ekosistem JavaScript, saya juga mempelajari Python dan C#. Bagi saya, proses terbaik untuk berkembang adalah membangun proyek nyata, menguji hasilnya, lalu menyempurnakannya.",
 
     // Projects
-    projectsLabel: "Karya",
-    projectsHeading: "Karya terpilih",
-    projectsGithub: "Lihat semua di GitHub",
-    projectsView: "Lihat proyek",
+    projectsLabel: "02 — KARYA TERPILIH",
+    projectsHeading: "Proyek yang pernah dibangun.",
+    projectsGithub: "Arsip di GitHub",
+    projectsView: "Buka repositori",
+    projectsNoImage: "Pratinjau belum ditambahkan",
 
     // Contact
-    contactLabel: "Kontak",
-    contactHeading1: "Punya ide?",
-    contactHeading2: "Ayo ngobrol.",
-    contactSub: "Terbuka untuk magang, proyek kolaborasi, atau sekadar bertukar pikiran soal web.",
+    contactLabel: "03 — KONTAK",
+    contactHeading1: "Punya ide atau proyek?",
+    contactHeading2: "Mari berdiskusi.",
+    contactSub:
+      "Terbuka untuk kesempatan magang, kolaborasi proyek web, atau sekadar bertukar pikiran seputar pengembangan perangkat lunak.",
     contactEmail: "Kirim email",
-    contactCopy: "Salin email",
-    contactCopied: "✓ Email tersalin!",
+    contactCopy: "Salin alamat email",
+    contactCopied: "Email tersalin",
 
     // Footer
-    footerBuilt: "Dibangun dengan Next.js & Framer Motion",
+    footerTop: "Kembali ke atas",
   },
 
   en: {
@@ -100,39 +113,44 @@ export const t = {
     navAbout: "About",
     navWork: "Work",
     navContact: "Contact",
-    navCTA: "Get in touch",
+    navCTA: "Contact",
 
     // Hero
-    heroBadge: "Available for collaboration",
-    heroRole: "Web Developer & IT Student",
+    heroKicker: "00 — PORTFOLIO",
+    heroStatus: "Open to collaboration",
+    heroRole: "Information Technology Student & Web Developer",
     heroTagline:
-      "Information Technology student building useful, simple, and enjoyable web experiences.",
-    heroCTA: "View my work",
+      "Building clean, functional, and thoughtful web interfaces.",
+    heroCTA: "View work",
+    heroPortraitCaption: "UNEJ — INFORMATION TECHNOLOGY",
 
     // About
-    aboutLabel: "About me",
+    aboutLabel: "01 — ABOUT",
     aboutHeading: "Started from curiosity, stayed because I love building.",
-    aboutHighlight: "stayed",
-    aboutP1: "an active Information Technology student at Universitas Jember, based in",
-    aboutP1b: "I'm currently deepening my web development skills and love understanding how technology helps solve everyday problems.",
-    aboutP2: "I've worked with Python, C#, JavaScript, HTML, and CSS. The journey is still long, and I enjoy the process: trying, building, then learning from everything I create.",
+    aboutP1: "an Information Technology student at Universitas Jember, based in",
+    aboutP1b:
+      "I currently focus on modern web development and care deeply about how software simplifies everyday problems.",
+    aboutP2:
+      "Alongside the JavaScript ecosystem, I have worked with Python and C#. I learn best by shipping real projects, testing ideas, and refining the details.",
 
     // Projects
-    projectsLabel: "Work",
-    projectsHeading: "Selected work",
-    projectsGithub: "See all on GitHub",
-    projectsView: "View project",
+    projectsLabel: "02 — SELECTED WORK",
+    projectsHeading: "Projects I have built.",
+    projectsGithub: "Archive on GitHub",
+    projectsView: "Open repository",
+    projectsNoImage: "Preview image not added yet",
 
     // Contact
-    contactLabel: "Contact",
-    contactHeading1: "Got an idea?",
+    contactLabel: "03 — CONTACT",
+    contactHeading1: "Have an idea or project?",
     contactHeading2: "Let's talk.",
-    contactSub: "Open to internships, collaboration projects, or just a good conversation about the web.",
+    contactSub:
+      "Open to internships, web collaboration projects, or thoughtful conversations about software engineering.",
     contactEmail: "Send email",
-    contactCopy: "Copy email",
-    contactCopied: "✓ Copied!",
+    contactCopy: "Copy email address",
+    contactCopied: "Email copied",
 
     // Footer
-    footerBuilt: "Built with Next.js & Framer Motion",
+    footerTop: "Back to top",
   },
 };

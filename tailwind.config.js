@@ -4,15 +4,17 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        midnight: "#101a2b",
-        paper: "#edf0ea",
-        sun: "#f2b134",
-        sea: "#86bcc4",
-        slate: "#55606d",
+        canvas: "#F5F2EB",
+        surface: "#EAE6DC",
+        ink: "#141413",
+        muted: "#636059",
+        line: "#D6D1C5",
+        accent: "#D94826",
       },
       fontFamily: {
         display: ['"Bricolage Grotesque"', "system-ui", "sans-serif"],
         sans: ["Figtree", "system-ui", "sans-serif"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
     },
   },

@@ -1,15 +1,12 @@
 "use client";
-import { useState, useRef } from "react";
-import { AnimatePresence, motion, useInView } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
 import { site, t } from "@/data/site";
 import { useLang } from "@/context/LanguageContext";
+import { FadeSwap, Reveal } from "@/components/MotionPrimitives";
 
-const ease = [0.16, 1, 0.3, 1];
-
-const socialLinks = [
+const SOCIAL_LINKS = [
   {
     label: "GitHub",
-    handle: "@Nafzzuwu",
     href: site.github,
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -19,7 +16,6 @@ const socialLinks = [
   },
   {
     label: "Instagram",
-    handle: "Instagram",
     href: site.instagram,
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -29,7 +25,6 @@ const socialLinks = [
   },
   {
     label: "TikTok",
-    handle: "TikTok",
     href: site.tiktok,
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -43,14 +38,16 @@ export default function Contact() {
   const { lang } = useLang();
   const tx = t[lang];
   const [copied, setCopied] = useState(false);
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const timerRef = useRef(null);
 
-  async function copy() {
+  useEffect(() => () => clearTimeout(timerRef.current), []);
+
+  async function copyEmail() {
     try {
       await navigator.clipboard.writeText(site.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(() => setCopied(false), 2000);
     } catch {
       window.location.href = `mailto:${site.email}`;
     }
@@ -58,48 +55,29 @@ export default function Contact() {
 
   return (
     <section id="kontak" className="border-t border-line bg-ink text-canvas">
-      <div ref={ref} className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, ease }}
-          className="grid gap-12 lg:grid-cols-12 lg:items-end"
-        >
+      <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+        <Reveal className="grid gap-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="font-mono text-xs uppercase tracking-widest text-accent">
               {tx.contactLabel}
             </p>
             <h2 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-tight md:text-6xl">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={lang}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.25 }}
-                  className="block"
-                >
-                  {tx.contactHeading1}
-                  <br />
-                  <span className="text-accent">{tx.contactHeading2}</span>
-                </motion.span>
-              </AnimatePresence>
+              <FadeSwap swapKey={`contact-h-${lang}`} y={6} className="block">
+                {tx.contactHeading1}
+                <br />
+                <span className="text-accent">{tx.contactHeading2}</span>
+              </FadeSwap>
             </h2>
           </div>
 
           <div className="lg:col-span-5">
-            <AnimatePresence mode="wait">
-              <motion.p
-                key={`sub-${lang}`}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25 }}
-                className="text-sm leading-relaxed text-canvas/65 md:text-base"
-              >
-                {tx.contactSub}
-              </motion.p>
-            </AnimatePresence>
+            <FadeSwap
+              swapKey={`contact-sub-${lang}`}
+              as="p"
+              className="text-sm leading-relaxed text-canvas/65 md:text-base"
+            >
+              {tx.contactSub}
+            </FadeSwap>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
@@ -110,42 +88,27 @@ export default function Contact() {
               </a>
 
               <button
-                onClick={copy}
+                onClick={copyEmail}
                 className="relative overflow-hidden rounded-sm border border-canvas/25 px-5 py-3 text-sm font-medium text-canvas transition-colors hover:border-canvas"
                 aria-live="polite"
               >
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={copied ? "ok" : `idle-${lang}`}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.15 }}
-                    className="block"
-                  >
-                    {copied ? tx.contactCopied : tx.contactCopy}
-                  </motion.span>
-                </AnimatePresence>
+                <FadeSwap swapKey={copied ? "ok" : `idle-${lang}`} y={6} className="block">
+                  {copied ? tx.contactCopied : tx.contactCopy}
+                </FadeSwap>
               </button>
             </div>
           </div>
-        </motion.div>
+        </Reveal>
 
-        {/* Clean architectural social directory */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.18, ease }}
-          className="mt-16 grid border-t border-canvas/15 sm:grid-cols-3"
-        >
-          {socialLinks.map((s, idx) => (
+        <Reveal delay={0.18} y={20} className="mt-16 grid border-t border-canvas/15 sm:grid-cols-3">
+          {SOCIAL_LINKS.map((s, idx) => (
             <a
               key={s.label}
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
               className={`group flex items-center justify-between border-b border-canvas/15 py-5 transition-colors hover:text-accent sm:px-4 ${
-                idx < socialLinks.length - 1 ? "sm:border-r sm:border-canvas/15" : ""
+                idx < SOCIAL_LINKS.length - 1 ? "sm:border-r sm:border-canvas/15" : ""
               }`}
             >
               <span className="flex items-center gap-3 font-medium">
@@ -159,7 +122,7 @@ export default function Contact() {
               </span>
             </a>
           ))}
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );

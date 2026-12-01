@@ -3,7 +3,7 @@ import Providers from "@/components/Providers";
 import { site, t } from "@/data/site";
 
 export const metadata = {
-  title: `Nafzz — Portofolio`,
+  title: `Nafzz — Fullstack Dev`,
   description: `Portofolio ${site.fullName}, mahasiswa Teknologi Informasi dan web developer.`,
   openGraph: {
     title: `${site.fullName} — Portofolio`,

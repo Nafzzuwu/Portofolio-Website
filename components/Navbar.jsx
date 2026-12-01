@@ -3,19 +3,21 @@ import { useState, useEffect } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { site, t } from "@/data/site";
 import { useLang } from "@/context/LanguageContext";
+import { EASE } from "@/components/MotionPrimitives";
+
+const LANGUAGES = ["id", "en"];
 
 export default function Navbar() {
   const { lang, toggle } = useLang();
   const tx = t[lang];
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const links = [
     { href: "#tentang", label: tx.navAbout },
     { href: "#karya", label: tx.navWork },
     { href: "#kontak", label: tx.navContact },
   ];
-
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
@@ -34,14 +36,12 @@ export default function Navbar() {
           : "border-line/70 bg-canvas/90 backdrop-blur-sm"
       }`}
     >
-      {/* Top reading progress hairline */}
       <motion.div
         style={{ scaleX }}
         className="absolute left-0 right-0 top-0 h-[2px] origin-left bg-accent"
       />
 
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8" aria-label="Main navigation">
-        {/* Wordmark */}
         <a href="#top" className="font-display text-lg font-extrabold tracking-tight text-ink">
           {site.name.toLowerCase()}
           <span className="text-accent">.</span>
@@ -52,10 +52,7 @@ export default function Navbar() {
           <ul className="flex items-center gap-7 text-sm font-medium">
             {links.map((l) => (
               <li key={l.href}>
-                <a
-                  href={l.href}
-                  className="group relative text-muted transition-colors hover:text-ink"
-                >
+                <a href={l.href} className="group relative text-muted transition-colors hover:text-ink">
                   {l.label}
                   <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-ink transition-all duration-300 group-hover:w-full" />
                 </a>
@@ -64,8 +61,7 @@ export default function Navbar() {
           </ul>
 
           <div className="h-4 w-px bg-line" aria-hidden="true" />
-
-          <LangToggle lang={lang} toggle={toggle} />
+          <LangToggle lang={lang} onToggle={toggle} />
 
           <a
             href={`mailto:${site.email}`}
@@ -77,12 +73,12 @@ export default function Navbar() {
 
         {/* Mobile controls */}
         <div className="flex items-center gap-3 md:hidden">
-          <LangToggle lang={lang} toggle={toggle} />
+          <LangToggle lang={lang} onToggle={toggle} />
           <button
             className="flex h-10 w-10 flex-col items-center justify-center gap-1.5"
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((o) => !o)}
+            onClick={() => setOpen((prev) => !prev)}
           >
             <motion.i
               animate={open ? { rotate: 45, y: 4 } : { rotate: 0, y: 0 }}
@@ -103,7 +99,7 @@ export default function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.25, ease: EASE }}
             className="overflow-hidden border-t border-line bg-canvas px-5 md:hidden"
           >
             {links.map((l) => (
@@ -134,41 +130,33 @@ export default function Navbar() {
   );
 }
 
-function LangToggle({ lang, toggle }) {
+function LangToggle({ lang, onToggle }) {
   return (
     <button
-      onClick={toggle}
+      onClick={onToggle}
       aria-label={`Switch language to ${lang === "id" ? "English" : "Indonesian"}`}
       className="relative flex items-center border border-line bg-surface/60 p-0.5 font-mono text-[11px] font-medium"
     >
-      <span
-        className={`relative z-10 px-2 py-1 transition-colors duration-200 ${
-          lang === "id" ? "text-canvas" : "text-muted hover:text-ink"
-        }`}
-      >
-        ID
-        {lang === "id" && (
-          <motion.span
-            layoutId="lang-indicator"
-            transition={{ type: "spring", stiffness: 450, damping: 32 }}
-            className="absolute inset-0 -z-10 bg-ink"
-          />
-        )}
-      </span>
-      <span
-        className={`relative z-10 px-2 py-1 transition-colors duration-200 ${
-          lang === "en" ? "text-canvas" : "text-muted hover:text-ink"
-        }`}
-      >
-        EN
-        {lang === "en" && (
-          <motion.span
-            layoutId="lang-indicator"
-            transition={{ type: "spring", stiffness: 450, damping: 32 }}
-            className="absolute inset-0 -z-10 bg-ink"
-          />
-        )}
-      </span>
+      {LANGUAGES.map((code) => {
+        const active = lang === code;
+        return (
+          <span
+            key={code}
+            className={`relative z-10 px-2 py-1 uppercase transition-colors duration-200 ${
+              active ? "text-canvas" : "text-muted hover:text-ink"
+            }`}
+          >
+            {code}
+            {active && (
+              <motion.span
+                layoutId="lang-indicator"
+                transition={{ type: "spring", stiffness: 450, damping: 32 }}
+                className="absolute inset-0 -z-10 bg-ink"
+              />
+            )}
+          </span>
+        );
+      })}
     </button>
   );
 }

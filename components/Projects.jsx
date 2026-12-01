@@ -1,37 +1,32 @@
 "use client";
 import Image from "next/image";
-import { motion, useInView, AnimatePresence } from "framer-motion";
-import { useRef } from "react";
-import { projects, t } from "@/data/site";
+import { projects, site, t } from "@/data/site";
 import { useLang } from "@/context/LanguageContext";
+import { FadeSwap, Reveal } from "@/components/MotionPrimitives";
 
-const ease = [0.16, 1, 0.3, 1];
-
-function ProjectCard({ p, index, lang, tx }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
+function ProjectCard({ project, index, lang, tx }) {
+  const linkProps = project.href
+    ? { href: project.href, target: "_blank", rel: "noopener noreferrer" }
+    : {};
 
   return (
-    <motion.article
-      ref={ref}
-      initial={{ opacity: 0, y: 28 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.65, delay: 0.1 * index, ease }}
+    <Reveal
+      delay={0.1 * index}
+      y={28}
       className="group flex flex-col border border-line bg-canvas transition-colors hover:border-ink"
     >
       {/* Visual / Screenshot Slot */}
       <a
-        href={p.href || "#karya"}
-        target={p.href ? "_blank" : undefined}
-        rel={p.href ? "noopener noreferrer" : undefined}
+        {...linkProps}
+        href={project.href || "#karya"}
         className="relative block aspect-[16/10] w-full overflow-hidden border-b border-line bg-surface"
-        aria-label={`${tx.projectsView}: ${p.title}`}
+        aria-label={`${tx.projectsView}: ${project.title}`}
       >
-        {p.image ? (
+        {project.image ? (
           <>
             <Image
-              src={p.image}
-              alt={p.title}
+              src={project.image}
+              alt={project.title}
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
@@ -39,15 +34,14 @@ function ProjectCard({ p, index, lang, tx }) {
             <div className="pointer-events-none absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover:bg-ink/5" />
           </>
         ) : (
-          /* Clean architectural spec-plate when no screenshot is assigned yet */
           <div className="relative flex h-full w-full flex-col justify-between p-6 transition-colors duration-300 group-hover:bg-ink group-hover:text-canvas">
             <div className="flex items-start justify-end font-mono text-xs text-muted transition-colors group-hover:text-canvas/60">
-              <span>{p.year}</span>
+              <span>{project.year}</span>
             </div>
 
             <div className="my-auto">
               <span className="font-display text-4xl font-extrabold tracking-tight opacity-15 transition-opacity group-hover:opacity-25 md:text-5xl">
-                {p.title}
+                {project.title}
               </span>
             </div>
 
@@ -59,15 +53,13 @@ function ProjectCard({ p, index, lang, tx }) {
         )}
       </a>
 
-      {/* Project metadata & description */}
+      {/* Metadata & Description */}
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center justify-between font-mono text-xs text-muted">
-          <span>{p.year}</span>
-          {p.href && (
+          <span>{project.year}</span>
+          {project.href && (
             <a
-              href={p.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...linkProps}
               className="inline-flex items-center gap-1 text-ink transition-colors hover:text-accent"
             >
               <span>GitHub</span>
@@ -79,85 +71,60 @@ function ProjectCard({ p, index, lang, tx }) {
         </div>
 
         <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-ink">
-          {p.href ? (
-            <a
-              href={p.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-accent"
-            >
-              {p.title}
+          {project.href ? (
+            <a {...linkProps} className="transition-colors hover:text-accent">
+              {project.title}
             </a>
           ) : (
-            p.title
+            project.title
           )}
         </h3>
 
-        <AnimatePresence mode="wait">
-          <motion.p
-            key={`${p.title}-${lang}`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="mt-2.5 flex-1 text-sm leading-relaxed text-muted"
-          >
-            {p.description[lang]}
-          </motion.p>
-        </AnimatePresence>
+        <FadeSwap
+          swapKey={`${project.title}-${lang}`}
+          as="p"
+          className="mt-2.5 flex-1 text-sm leading-relaxed text-muted"
+        >
+          {project.description[lang]}
+        </FadeSwap>
 
         <div className="mt-6 flex flex-wrap gap-2 border-t border-line pt-4">
-          {p.tech.map((tech) => (
-            <span
-              key={tech}
-              className="font-mono text-[11px] uppercase tracking-wider text-muted"
-            >
+          {project.tech.map((tech, i) => (
+            <span key={tech} className="font-mono text-[11px] uppercase tracking-wider text-muted">
               {tech}
-              {tech !== p.tech[p.tech.length - 1] && <span className="ml-2 text-line">/</span>}
+              {i < project.tech.length - 1 && <span className="ml-2 text-line">/</span>}
             </span>
           ))}
         </div>
       </div>
-    </motion.article>
+    </Reveal>
   );
 }
 
 export default function Projects() {
   const { lang } = useLang();
   const tx = t[lang];
-  const headerRef = useRef(null);
-  const headerInView = useInView(headerRef, { once: true, margin: "-80px" });
 
   return (
     <section id="karya" className="border-t border-line bg-canvas">
       <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-        <motion.div
-          ref={headerRef}
-          initial={{ opacity: 0, y: 20 }}
-          animate={headerInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, ease }}
-          className="flex flex-wrap items-end justify-between gap-6 border-b border-line pb-8"
-        >
+        <Reveal y={20} className="flex flex-wrap items-end justify-between gap-6 border-b border-line pb-8">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-accent">
               {tx.projectsLabel}
             </p>
-            <AnimatePresence mode="wait">
-              <motion.h2
-                key={tx.projectsHeading}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25 }}
-                className="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink md:text-5xl"
-              >
-                {tx.projectsHeading}
-              </motion.h2>
-            </AnimatePresence>
+            <FadeSwap
+              swapKey={`projects-heading-${lang}`}
+              as="h2"
+              y={6}
+              className="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink md:text-5xl"
+            >
+              {tx.projectsHeading}
+            </FadeSwap>
           </div>
 
           <a
-            href="https://github.com/Nafzzuwu"
+            href={site.github}
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 border border-line bg-surface/60 px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-ink transition-colors hover:border-ink hover:bg-ink hover:text-canvas"
@@ -167,11 +134,11 @@ export default function Projects() {
               ↗
             </span>
           </a>
-        </motion.div>
+        </Reveal>
 
         <div className="mt-10 grid gap-8 md:grid-cols-2">
-          {projects.map((p, i) => (
-            <ProjectCard key={p.title} p={p} index={i} lang={lang} tx={tx} />
+          {projects.map((project, index) => (
+            <ProjectCard key={project.title} project={project} index={index} lang={lang} tx={tx} />
           ))}
         </div>
       </div>

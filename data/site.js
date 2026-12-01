@@ -8,56 +8,44 @@ export const site = {
   fullName: "Nafariel Dwi Ambariyono",
   email: "nafarielkom@gmail.com",
   github: "https://github.com/Nafzzuwu",
-  instagram: "https://instagram.com/", // ganti dengan URL Instagram kamu
-  tiktok: "https://tiktok.com/@",      // ganti dengan URL TikTok kamu
+  instagram: "https://www.instagram.com/nafzzwthyu_",
+  tiktok: "https://www.tiktok.com/@n4fzz",
   location: "Jember, Indonesia",
 };
 
 export const skills = [
   {
     group: { id: "Fokus saat ini", en: "Current focus" },
-    items: ["Next.js", "React", "Tailwind CSS"],
+    items: ["Reverse Engineering", "Android App", "Web Development"],
   },
   {
     group: { id: "Bahasa & tools", en: "Languages & tools" },
-    items: ["JavaScript", "HTML", "CSS", "jQuery", "Python", "C#"],
+    items: ["Flutter", "HTML", "LUA", "Java", "Python", "C# & C++"],
   },
 ];
 
-// ============================================================================
-// CARA MENAMBAH / MENGATUR GAMBAR PROYEK:
-// 1. Taruh file gambar proyekmu (format .png, .jpg, atau .webp)
-//    ke dalam folder:  public/projects/
-//    Contoh: public/projects/portfolio-v2.png
-//
-// 2. Isi properti `image` di bawah dengan path yang diawali `/projects/`
-//    Contoh: image: "/projects/portfolio-v2.png"
-//
-// 3. Jika belum ada gambar, biarkan `image: ""` — tampilan akan otomatis
-//    memakai kartu tipografi editorial yang rapi.
-// ============================================================================
 export const projects = [
   {
-    title: "Portfolio Website",
-    image: "", // contoh: "/projects/portfolio.png"
+    title: "TitikCuan App",
+    image: "/projects/titikcuan_showcase.png",
     description: {
-      id: "Website portofolio pribadi dengan Next.js, Tailwind CSS, dan Framer Motion. Mendukung dua bahasa (ID/EN) serta transisi halus.",
-      en: "Personal portfolio website built with Next.js, Tailwind CSS, and Framer Motion. Features bilingual support (ID/EN) and smooth transitions.",
+      id: "TitikCuan adalah sistem Point of Sale (POS) pintar berbasis mobile yang dirancang khusus untuk membantu pelaku UMKM berpindah atau dinamis (seperti pedagang keliling, food truck, hingga gerai pop-up).",
+      en: "TitikCuan is a smart mobile-based Point of Sale (POS) system specifically designed to help MSME actors who move or are dynamic (such as street vendors, food trucks, and pop-up stalls).",
     },
-    tech: ["Next.js", "Tailwind CSS", "Framer Motion"],
+    tech: ["Dart", "HTML", "Flutter"],
     year: "2026",
-    href: "https://github.com/Nafzzuwu",
+    href: "https://github.com/Nafzzuwu/TitikCuanApp",
   },
   {
-    title: "Portofolio Pertama",
-    image: "", // contoh: "/projects/portofolio-pertama.png"
+    title: "qb-autoimpounds",
+    image: "/projects/qb-autoimpound_showcase.png",
     description: {
-      id: "Website perkenalan diri untuk tugas Pemrograman Website di Universitas Jember dengan tata letak bersih dan interaksi jQuery.",
-      en: "Personal introduction website for the Web Programming course at Universitas Jember with a clean layout and jQuery interactions.",
+      id: "qb-autoimpound adalah FiveM script yang dibangun untuk QBCore Framework, dirancang untuk meningkatkan manajemen kendaraan dengan menyediakan sistem derek otomatis dan manual.",
+      en: "qb-autoimpound is a FiveM script built for the QBCore Framework, designed to enhance vehicle management by providing both automatic and manual impounding systems.",
     },
-    tech: ["HTML", "CSS", "jQuery"],
-    year: "2026",
-    href: "https://github.com/Nafzzuwu",
+    tech: ["LUA"],
+    year: "2025",
+    href: "https://github.com/Nafzzuwu/qb-autoimpound",
   },
 ];
 
@@ -72,20 +60,20 @@ export const t = {
     // Hero
     heroKicker: "PORTOFOLIO",
     heroStatus: "Terbuka untuk kolaborasi",
-    heroRole: "Mahasiswa Teknologi Informasi & Web Developer",
+    heroRole: "Mahasiswa Teknologi Informasi & Fullstack Developer",
     heroTagline:
-      "Membangun antarmuka web yang rapi, fungsional, dan nyaman digunakan.",
+      "Memahami cara kerja software, membangun sistem, dan menciptakan pengalaman web yang modern.",
     heroCTA: "Lihat karya",
     heroPortraitCaption: "UNEJ — TEKNOLOGI INFORMASI",
 
     // About
     aboutLabel: "TENTANG",
-    aboutHeading: "Berangkat dari rasa ingin tahu, bertahan karena suka membuat.",
+    aboutHeading: "Lihat dan Pelajari, apa yang bisa diciptakan maka ciptakanlah.",
     aboutP1: "mahasiswa aktif Teknologi Informasi di Universitas Jember, berdomisili di",
     aboutP1b:
-      "Saat ini saya memfokuskan diri pada pengembangan web modern dan tertarik pada bagaimana teknologi dapat menyederhanakan masalah sehari-hari.",
+      "Saya menyukai reverse engineering untuk memahami bagaimana sebuah software bekerja di balik layar, serta mengembangkan server FiveM dengan membangun dan menyesuaikan berbagai sistem di dalamnya.",
     aboutP2:
-      "Selain ekosistem JavaScript, saya juga mempelajari Python dan C#. Bagi saya, proses terbaik untuk berkembang adalah membangun proyek nyata, menguji hasilnya, lalu menyempurnakannya.",
+      "Di waktu lain, saya juga senang membangun website modern dengan desain yang bersih, interaktif, dan fungsional. Bagi saya, setiap proyek adalah kesempatan untuk mempelajari sesuatu yang baru, bereksperimen, dan menciptakan solusi dari ide yang sederhana.",
 
     // Projects
     projectsLabel: "KARYA TERPILIH",
@@ -118,20 +106,20 @@ export const t = {
     // Hero
     heroKicker: "PORTFOLIO",
     heroStatus: "Open to collaboration",
-    heroRole: "Information Technology Student & Web Developer",
+    heroRole: "Information Technology Student & Fullstack Developer",
     heroTagline:
-      "Building clean, functional, and thoughtful web interfaces.",
+      "Understanding software, building systems, and crafting modern web experiences.",
     heroCTA: "View work",
     heroPortraitCaption: "UNEJ — INFORMATION TECHNOLOGY",
 
     // About
     aboutLabel: "ABOUT",
-    aboutHeading: "Started from curiosity, stayed because I love building.",
+    aboutHeading: "Watch and Learn, whatever can be created, create it.",
     aboutP1: "an Information Technology student at Universitas Jember, based in",
     aboutP1b:
-      "I currently focus on modern web development and care deeply about how software simplifies everyday problems.",
+      "I enjoy reverse engineering to understand how software works under the hood, as well as developing FiveM servers by building and customizing various systems.",
     aboutP2:
-      "Alongside the JavaScript ecosystem, I have worked with Python and C#. I learn best by shipping real projects, testing ideas, and refining the details.",
+      "I also enjoy creating modern websites with clean, interactive, and functional designs. To me, every project is an opportunity to learn something new, experiment, and turn simple ideas into meaningful solutions.",
 
     // Projects
     projectsLabel: "SELECTED WORK",

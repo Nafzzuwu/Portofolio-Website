@@ -6,7 +6,7 @@ export const metadata = {
   title: `Nafzz — Fullstack Dev`,
   description: `Portofolio ${site.fullName}, mahasiswa Teknologi Informasi dan web developer.`,
   openGraph: {
-    title: `${site.fullName} — Portofolio`,
+    title: `${site.fullName} — Fullstack Dev`,
     description: t.id.heroTagline,
     type: "website",
     locale: "id_ID",

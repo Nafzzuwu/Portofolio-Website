@@ -58,9 +58,14 @@ export default function Contact() {
       <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
         <Reveal className="grid gap-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="font-mono text-xs uppercase tracking-widest text-accent">
+            <FadeSwap
+              swapKey={`contact-label-${lang}`}
+              as="p"
+              y={2}
+              className="font-mono text-xs uppercase tracking-widest text-accent"
+            >
               {tx.contactLabel}
-            </p>
+            </FadeSwap>
             <h2 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-tight md:text-6xl">
               <FadeSwap swapKey={`contact-h-${lang}`} y={6} className="block">
                 {tx.contactHeading1}
@@ -84,7 +89,9 @@ export default function Contact() {
                 href={`mailto:${site.email}`}
                 className="rounded-sm bg-accent px-5 py-3 text-sm font-semibold text-canvas transition-opacity hover:opacity-90"
               >
-                {tx.contactEmail}
+                <FadeSwap swapKey={`contact-email-${lang}`} y={2}>
+                  {tx.contactEmail}
+                </FadeSwap>
               </a>
 
               <button

@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { site, t } from "@/data/site";
 import { useLang } from "@/context/LanguageContext";
-import { EASE } from "@/components/MotionPrimitives";
+import { EASE, FadeSwap } from "@/components/MotionPrimitives";
 
 const LANGUAGES = ["id", "en"];
 
@@ -53,7 +53,9 @@ export default function Navbar() {
             {links.map((l) => (
               <li key={l.href}>
                 <a href={l.href} className="group relative text-muted transition-colors hover:text-ink">
-                  {l.label}
+                  <FadeSwap swapKey={`${l.href}-${lang}`} y={2}>
+                    {l.label}
+                  </FadeSwap>
                   <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-ink transition-all duration-300 group-hover:w-full" />
                 </a>
               </li>
@@ -67,7 +69,9 @@ export default function Navbar() {
             href={`mailto:${site.email}`}
             className="rounded-sm bg-ink px-4 py-2 text-xs font-semibold uppercase tracking-wider text-canvas transition-colors hover:bg-accent"
           >
-            {tx.navCTA}
+            <FadeSwap swapKey={`nav-cta-${lang}`} y={2}>
+              {tx.navCTA}
+            </FadeSwap>
           </a>
         </div>
 
@@ -132,31 +136,34 @@ export default function Navbar() {
 
 function LangToggle({ lang, onToggle }) {
   return (
-    <button
+    <motion.button
+      type="button"
       onClick={onToggle}
+      whileTap={{ scale: 0.94 }}
       aria-label={`Switch language to ${lang === "id" ? "English" : "Indonesian"}`}
-      className="relative flex items-center border border-line bg-surface/60 p-0.5 font-mono text-[11px] font-medium"
+      className="relative grid grid-cols-2 items-center border border-line bg-surface/60 p-0.5 font-mono text-[11px] font-medium transition-colors hover:border-ink/40"
     >
+      {/* Sliding indicator driven explicitly by x% so desktop + mobile instances never clash */}
+      <motion.span
+        aria-hidden="true"
+        initial={false}
+        animate={{ x: lang === "en" ? "100%" : "0%" }}
+        transition={{ type: "spring", stiffness: 480, damping: 32 }}
+        className="pointer-events-none absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] bg-ink"
+      />
       {LANGUAGES.map((code) => {
         const active = lang === code;
         return (
           <span
             key={code}
-            className={`relative z-10 px-2 py-1 uppercase transition-colors duration-200 ${
+            className={`relative z-10 px-2.5 py-1 text-center uppercase transition-colors duration-200 ${
               active ? "text-canvas" : "text-muted hover:text-ink"
             }`}
           >
             {code}
-            {active && (
-              <motion.span
-                layoutId="lang-indicator"
-                transition={{ type: "spring", stiffness: 450, damping: 32 }}
-                className="absolute inset-0 -z-10 bg-ink"
-              />
-            )}
           </span>
         );
       })}
-    </button>
+    </motion.button>
   );
 }

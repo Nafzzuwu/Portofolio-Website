@@ -110,9 +110,14 @@ export default function Projects() {
       <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
         <Reveal y={20} className="flex flex-wrap items-end justify-between gap-6 border-b border-line pb-8">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-accent">
+            <FadeSwap
+              swapKey={`projects-label-${lang}`}
+              as="p"
+              y={2}
+              className="font-mono text-xs uppercase tracking-widest text-accent"
+            >
               {tx.projectsLabel}
-            </p>
+            </FadeSwap>
             <FadeSwap
               swapKey={`projects-heading-${lang}`}
               as="h2"
@@ -129,7 +134,9 @@ export default function Projects() {
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 border border-line bg-surface/60 px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-ink transition-colors hover:border-ink hover:bg-ink hover:text-canvas"
           >
-            <span>{tx.projectsGithub}</span>
+            <FadeSwap swapKey={`projects-gh-${lang}`} y={2}>
+              {tx.projectsGithub}
+            </FadeSwap>
             <span className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
               ↗
             </span>

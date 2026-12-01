@@ -13,9 +13,14 @@ export default function About() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left heading column */}
           <Reveal className="lg:col-span-5">
-            <p className="font-mono text-xs uppercase tracking-widest text-accent">
+            <FadeSwap
+              swapKey={`about-label-${lang}`}
+              as="p"
+              y={2}
+              className="font-mono text-xs uppercase tracking-widest text-accent"
+            >
               {tx.aboutLabel}
-            </p>
+            </FadeSwap>
             <FadeSwap
               swapKey={`about-heading-${lang}`}
               as="h2"
@@ -44,7 +49,9 @@ export default function About() {
                   className="grid gap-3 border-b border-line py-5 sm:grid-cols-[180px_1fr] sm:items-baseline"
                 >
                   <dt className="font-mono text-xs uppercase tracking-wider text-ink">
-                    {group.group[lang]}
+                    <FadeSwap swapKey={`skill-${group.group.id}-${lang}`} y={2}>
+                      {group.group[lang]}
+                    </FadeSwap>
                   </dt>
                   <dd className="flex flex-wrap gap-2">
                     {group.items.map((item) => (

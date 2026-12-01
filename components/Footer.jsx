@@ -1,6 +1,7 @@
 "use client";
 import { site, t } from "@/data/site";
 import { useLang } from "@/context/LanguageContext";
+import { FadeSwap } from "@/components/MotionPrimitives";
 
 export default function Footer() {
   const { lang } = useLang();
@@ -15,7 +16,9 @@ export default function Footer() {
         <div className="flex items-center gap-6">
           <span className="hidden sm:inline">{site.location}</span>
           <a href="#top" className="text-canvas/70 transition-colors hover:text-accent">
-            ↑ {tx.footerTop}
+            <FadeSwap swapKey={`footer-top-${lang}`} y={2}>
+              ↑ {tx.footerTop}
+            </FadeSwap>
           </a>
         </div>
       </div>

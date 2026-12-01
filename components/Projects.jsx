@@ -19,7 +19,7 @@ function ProjectCard({ project, index, lang, tx }) {
       <a
         {...linkProps}
         href={project.href || "#karya"}
-        className="relative block aspect-[16/10] w-full overflow-hidden border-b border-line bg-surface"
+        className="relative block aspect-video w-full overflow-hidden border-b border-line bg-surface"
         aria-label={`${tx.projectsView}: ${project.title}`}
       >
         {project.image ? (
@@ -29,7 +29,7 @@ function ProjectCard({ project, index, lang, tx }) {
               alt={project.title}
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
             />
             <div className="pointer-events-none absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover:bg-ink/5" />
           </>

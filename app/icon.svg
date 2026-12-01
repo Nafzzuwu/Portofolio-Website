@@ -1,8 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="6" fill="#141413" />
-  <path
-    d="M7.5 23V10.5h3.4v1.7c.8-1.2 2.1-2 3.8-2 2.9 0 4.6 2 4.6 5.1V23h-3.6v-6.9c0-1.7-.8-2.7-2.2-2.7-1.5 0-2.4 1.1-2.4 2.8V23H7.5z"
-    fill="#F5F2EB"
-  />
-  <circle cx="24" cy="20.8" r="2.3" fill="#D94826" />
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="32" height="32" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="6" fill="#141413"/>
+  <!-- Angular N monogram -->
+  <path d="M7 24V8h4.2l9.6 10.1V8H25v16h-4.1l-9.7-10.2V24H7Z"
+        fill="#FFFFFF"/>
+  <!-- Orbit swoosh -->
+  <path d="M3.8 22.2C8.2 16.7 19.7 14.1 28 16.2
+           C22.8 16.1 13.2 18.6 7.1 24.1
+           C5.6 25.4 4.5 24.8 3.8 22.2Z"
+        fill="#FFFFFF"/>
+  <!-- Small sparkle -->
+  <path d="M25.2 4.1 26.1 6.3 28.3 7.2 26.1 8.1
+           25.2 10.3 24.3 8.1 22.1 7.2 24.3 6.3Z"
+        fill="#FFFFFF"/>
 </svg>

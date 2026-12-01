@@ -70,7 +70,7 @@ export const t = {
     navCTA: "Hubungi",
 
     // Hero
-    heroKicker: "00 — PORTOFOLIO",
+    heroKicker: "PORTOFOLIO",
     heroStatus: "Terbuka untuk kolaborasi",
     heroRole: "Mahasiswa Teknologi Informasi & Web Developer",
     heroTagline:
@@ -79,7 +79,7 @@ export const t = {
     heroPortraitCaption: "UNEJ — TEKNOLOGI INFORMASI",
 
     // About
-    aboutLabel: "01 — TENTANG",
+    aboutLabel: "TENTANG",
     aboutHeading: "Berangkat dari rasa ingin tahu, bertahan karena suka membuat.",
     aboutP1: "mahasiswa aktif Teknologi Informasi di Universitas Jember, berdomisili di",
     aboutP1b:
@@ -88,14 +88,14 @@ export const t = {
       "Selain ekosistem JavaScript, saya juga mempelajari Python dan C#. Bagi saya, proses terbaik untuk berkembang adalah membangun proyek nyata, menguji hasilnya, lalu menyempurnakannya.",
 
     // Projects
-    projectsLabel: "02 — KARYA TERPILIH",
+    projectsLabel: "KARYA TERPILIH",
     projectsHeading: "Proyek yang pernah dibangun.",
     projectsGithub: "Arsip di GitHub",
     projectsView: "Buka repositori",
     projectsNoImage: "Pratinjau belum ditambahkan",
 
     // Contact
-    contactLabel: "03 — KONTAK",
+    contactLabel: "KONTAK",
     contactHeading1: "Punya ide atau proyek?",
     contactHeading2: "Mari berdiskusi.",
     contactSub:
@@ -116,7 +116,7 @@ export const t = {
     navCTA: "Contact",
 
     // Hero
-    heroKicker: "00 — PORTFOLIO",
+    heroKicker: "PORTFOLIO",
     heroStatus: "Open to collaboration",
     heroRole: "Information Technology Student & Web Developer",
     heroTagline:
@@ -125,7 +125,7 @@ export const t = {
     heroPortraitCaption: "UNEJ — INFORMATION TECHNOLOGY",
 
     // About
-    aboutLabel: "01 — ABOUT",
+    aboutLabel: "ABOUT",
     aboutHeading: "Started from curiosity, stayed because I love building.",
     aboutP1: "an Information Technology student at Universitas Jember, based in",
     aboutP1b:
@@ -134,14 +134,14 @@ export const t = {
       "Alongside the JavaScript ecosystem, I have worked with Python and C#. I learn best by shipping real projects, testing ideas, and refining the details.",
 
     // Projects
-    projectsLabel: "02 — SELECTED WORK",
+    projectsLabel: "SELECTED WORK",
     projectsHeading: "Projects I have built.",
     projectsGithub: "Archive on GitHub",
     projectsView: "Open repository",
     projectsNoImage: "Preview image not added yet",
 
     // Contact
-    contactLabel: "03 — CONTACT",
+    contactLabel: "CONTACT",
     contactHeading1: "Have an idea or project?",
     contactHeading2: "Let's talk.",
     contactSub:

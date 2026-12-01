@@ -9,9 +9,9 @@ export default function Navbar() {
   const tx = t[lang];
 
   const links = [
-    { href: "#tentang", label: tx.navAbout, num: "01" },
-    { href: "#karya", label: tx.navWork, num: "02" },
-    { href: "#kontak", label: tx.navContact, num: "03" },
+    { href: "#tentang", label: tx.navAbout },
+    { href: "#karya", label: tx.navWork },
+    { href: "#kontak", label: tx.navContact },
   ];
 
   const [open, setOpen] = useState(false);
@@ -54,13 +54,10 @@ export default function Navbar() {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  className="group inline-flex items-baseline gap-1.5 text-muted transition-colors hover:text-ink"
+                  className="group relative text-muted transition-colors hover:text-ink"
                 >
-                  <span className="font-mono text-[10px] text-accent/80">{l.num}</span>
-                  <span className="relative">
-                    {l.label}
-                    <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-ink transition-all duration-300 group-hover:w-full" />
-                  </span>
+                  {l.label}
+                  <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-ink transition-all duration-300 group-hover:w-full" />
                 </a>
               </li>
             ))}
@@ -116,10 +113,7 @@ export default function Navbar() {
                   onClick={() => setOpen(false)}
                   className="flex items-center justify-between py-4 font-display text-2xl font-bold text-ink"
                 >
-                  <span className="flex items-baseline gap-3">
-                    <span className="font-mono text-xs text-accent">{l.num}</span>
-                    {l.label}
-                  </span>
+                  <span>{l.label}</span>
                   <span className="text-muted">↗</span>
                 </a>
               </li>

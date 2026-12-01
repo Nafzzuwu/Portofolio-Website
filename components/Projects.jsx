@@ -10,7 +10,6 @@ const ease = [0.16, 1, 0.3, 1];
 function ProjectCard({ p, index, lang, tx }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
-  const num = String(index + 1).padStart(2, "0");
 
   return (
     <motion.article
@@ -42,8 +41,7 @@ function ProjectCard({ p, index, lang, tx }) {
         ) : (
           /* Clean architectural spec-plate when no screenshot is assigned yet */
           <div className="relative flex h-full w-full flex-col justify-between p-6 transition-colors duration-300 group-hover:bg-ink group-hover:text-canvas">
-            <div className="flex items-start justify-between font-mono text-xs text-muted transition-colors group-hover:text-canvas/60">
-              <span>PLATE {num}</span>
+            <div className="flex items-start justify-end font-mono text-xs text-muted transition-colors group-hover:text-canvas/60">
               <span>{p.year}</span>
             </div>
 
@@ -64,9 +62,7 @@ function ProjectCard({ p, index, lang, tx }) {
       {/* Project metadata & description */}
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center justify-between font-mono text-xs text-muted">
-          <span>
-            {num} / {p.year}
-          </span>
+          <span>{p.year}</span>
           {p.href && (
             <a
               href={p.href}
